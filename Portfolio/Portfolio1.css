@@ -1,0 +1,438 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+body {
+    background-color: rgb(241, 245, 249);
+    font-family: 'Geist Mono', monospace;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+
+}
+
+header #nametag {
+    color: #33cec1;
+}
+
+#navtag {
+    width: 100%;
+    color: aliceblue;
+    background-color: #01023c;
+
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    position: sticky;
+    top: 0px;
+    z-index: 100;
+}
+
+#navs {
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+a {
+    color: aliceblue;
+    text-decoration: none;
+}
+
+/* ------------------------------------------------- */
+#intro {
+    width: 100%;
+    background-color: #01023c;
+    color: aliceblue;
+    padding: 100px 8%;
+
+    font-weight: lighter;
+    /* position: sticky;
+    bottom: 50px; */
+    display: flex;
+    justify-content: space-between;
+    /* flex-wrap: wrap; */
+    gap: 50px;
+}
+
+#text {
+    width: 700px;
+}
+
+#text .green {
+    color: #33cec1;
+}
+
+div #buttons {
+    display: flex;
+    gap: 15px;
+}
+
+#btn1 {
+    background-color: #33cec1;
+    color: #01023c;
+    border: none;
+    border-radius: 10px;
+}
+
+#btn2 {
+    background-color: #01023c;
+    color: #33cec1;
+    border: 1px solid #33cec1;
+    border-radius: 10px;
+}
+
+.btn {
+    margin-top: 30px;
+    width: 150px;
+    height: 50px;
+    /* display: block; */
+
+    text-align: center;
+    padding-top: 13px;
+
+
+    font-family: 'Geist Mono', monospace;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+
+}
+
+
+#profile {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    flex-shrink: 0;
+}
+
+#img1 {
+    width: 200px;
+    height: 200px;
+    border: none;
+    border-radius: 50%;
+}
+
+#badge {
+    position: absolute;
+    bottom: 0px;
+    right: -30px;
+    background-color: #fbbf24;
+    color: #111827;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+
+/* .tst{
+    width: 500px;
+    height: 500px;
+    background-color: #33cec1;
+} */
+
+
+main {
+    padding: 8%;
+}
+
+p {
+    color: rgba(0, 0, 0, 0.5);
+}
+
+#pf-links {
+    padding-top: 50px;
+    display: flex;
+    gap: 20px;
+    /* align-items: flex-start; */
+    flex-flow: wrap;
+    justify-content: space-between;
+
+}
+
+.card {
+    padding: 30px;
+    flex: 1 1 230px;
+    width: 300px;
+    min-width: 250px;
+    height: 250px;
+    background-color: #ffff;
+    /* border: 1px solid #36ada34d; */
+    box-shadow: 0 4px 15px #10182810;
+    border-radius: 10px;
+}
+
+.card p {
+    font-size: 12px;
+}
+
+.cbtn {
+    background-color: #33cec1;
+    color: #000000;
+    border: none;
+    border-radius: 10px;
+    margin-top: 30px;
+    width: 150px;
+    height: 50px;
+    /* display: block; */
+
+    text-align: center;
+    padding-top: 13px;
+}
+
+
+
+
+#cont1{
+    display: flex;
+    justify-content: space-between;
+    gap: 80px;
+    margin-top: 100px;
+}
+section p{
+    color: black;
+}
+
+#my-section{
+    gap: 80px;
+}
+
+
+
+
+.page {
+    display: none;
+}
+
+#home {
+    display: block;
+}
+
+.page:target {
+    display: block;
+}
+
+body:has(.page:target) #home {
+    display: none;
+}
+
+body:has(#home:target) #home {
+    display: block;
+}
+
+
+.page-main {
+    padding: 120px 8% 8% 8%;
+    min-height: 100vh;
+}
+
+
+
+
+.card-row {
+    padding-top: 50px;
+    display: flex;
+    gap: 20px;
+    flex-flow: wrap;
+    justify-content: space-between;
+}
+
+.card-tall {
+    height: auto;
+    min-height: 280px;
+}
+
+.skill-label {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0 8px 0;
+}
+
+
+.project-number {
+    display: inline-block;
+    background-color: #01023c;
+    color: #33cec1;
+    padding: 5px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+
+.tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.tag {
+    background-color: rgb(226, 232, 240);
+    color: #01023c;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+
+
+
+
+#timeline {
+    max-width: 700px;
+    margin: 50px auto 0 auto;
+    /* border-left: 3px solid #33cec1; */
+    padding-left: 25px;
+}
+
+.timeline-item {
+    position: relative;
+    background-color: #ffff;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px #10182810;
+}
+
+
+
+.timeline-item p {
+    margin: 6px 0;
+    font-size: 12px;
+}
+
+.timeline-item small {
+    color: #01023c;
+}
+
+
+
+
+#cont2 {
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+#contact-info {
+    flex: 1 1 250px;
+}
+
+#contact-info p {
+    color: black;
+    margin-bottom: 10px;
+}
+
+#contact-form {
+    flex: 2 1 300px;
+    padding: 30px;
+    background-color: #ffff;
+    box-shadow: 0 4px 15px #10182810;
+    border-radius: 10px;
+}
+
+#contact-form label {
+    display: block;
+    margin: 15px 0 6px 0;
+    font-size: 12px;
+}
+
+#contact-form input,
+#contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    font-family: 'Geist Mono', monospace;
+    font-size: 13px;
+    border: 1px solid rgb(203, 213, 225);
+    border-radius: 10px;
+    background-color: rgb(241, 245, 249);
+}
+
+#contact-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#send-btn {
+    padding-top: 0;
+    font-family: 'Geist Mono', monospace;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+
+
+
+@media (max-width: 700px) {
+    #navtag {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #intro {
+        flex-direction: column;
+        padding: 150px 6% 60px 6%;
+        text-align: center;
+        align-items: center;
+    }
+
+    #text {
+        width: 100%;
+    }
+
+    div #buttons {
+        justify-content: center;
+    }
+
+    #cont1 {
+        flex-direction: column;
+        gap: 40px;
+        margin-top: 50px;
+    }
+
+    .page-main {
+        padding: 160px 6% 8% 6%;
+    }
+
+    #foot {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+
+
+
+#foot {
+    width: 100%;
+    background-color: #01023c;
+    color: aliceblue;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+}
+footer #nametag {
+    color: #33cec1;
+
+}
+
+.child-foot p{
+    color: aliceblue;
+    font-size: 15px;
+}
