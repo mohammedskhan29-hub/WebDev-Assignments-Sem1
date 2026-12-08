@@ -1,59 +1,95 @@
-// 1. Create an array of objects to store the quiz questions and answers
-var quizQuestions = [
-  {
-    question: "What is the capital of France?",
-    answer: "paris"
-  },
-  {
-    question: "Which planet is known as the Red Planet?",
-    answer: "mars"
-  },
-  {
-    question: "What is 5 + 7?",
-    answer: "12"
-  },
-  {
-    question: "Which language is used for web development?",
-    answer: "javascript"
-  },
-  {
-    question: "How many days are in a week?",
-    answer: "7"
-  }
+
+const quizQuestions = [
+    {
+        question: "What is the capital of France?",
+        answer: "paris"
+    },
+    {
+        question: "Which planet is known as the Red Planet?",
+        answer: "mars"
+    },
+    {
+        question: "What is 5 + 7?",
+        answer: "12"
+    },
+    {
+        question: "Which language is primarily used to make web pages interactive?",
+        answer: "javascript"
+    },
+    {
+        question: "How many days are there in a week?",
+        answer: "7"
+    }
 ];
 
-// 2. Define a function to run the quiz
+// Function to run the quiz
 function runQuiz() {
-  // 3. Initialize the score to 0
-  var score = 0;
 
-  // 4. Loop through all the questions in the array
-  for (var i = 0; i < quizQuestions.length; i++) {
-    // 5. Ask the user for their answer using prompt()
-    var userAnswer = prompt(quizQuestions[i].question);
+    let score = 0;
+    let attempted = 0;
 
-    // Check if the user clicked "Cancel" (which makes userAnswer null)
-    if (userAnswer !== null) {
-      // 6. Clean up the input (lowercase and remove extra spaces)
-      var cleanAnswer = userAnswer.toLowerCase().trim();
-      var correctAnswer = quizQuestions[i].answer.toLowerCase().trim();
+    alert("Welcome to the 5 Questions Quiz!\nLet's test your knowledge.");
 
-      // 7. Compare the user's answer with the correct answer
-      if (cleanAnswer === correctAnswer) {
-        score = score + 1; // Increase score by 1
-        // 8. Show immediate feedback
-        alert("Correct!");
-      } else {
-        alert("Wrong! The correct answer is: " + quizQuestions[i].answer);
-      }
-    } else {
-      alert("You skipped this question. The correct answer is: " + quizQuestions[i].answer);
+    // Loop through all questions
+    for (let i = 0; i < quizQuestions.length; i++) {
+
+        let userAnswer = prompt(
+            `Question ${i + 1} of ${quizQuestions.length}\n\n${quizQuestions[i].question}`
+        );
+
+        // Check if user clicks Cancel
+        if (userAnswer === null) {
+            alert("Quiz cancelled!");
+            break;
+        }
+
+        // Remove extra spaces and convert to lowercase
+        let cleanAnswer = userAnswer.trim().toLowerCase();
+        let correctAnswer = quizQuestions[i].answer.toLowerCase();
+
+        // Check for empty input
+        if (cleanAnswer === "") {
+            alert("You didn't enter an answer!");
+            alert("Correct answer: " + correctAnswer);
+            attempted++;
+            continue;
+        }
+
+        attempted++;
+
+        // Check the answer
+        if (cleanAnswer === correctAnswer) {
+            score++;
+            alert("Correct! 🎉");
+        } else {
+            alert("Incorrect! ❌\nCorrect answer: " + correctAnswer);
+        }
     }
-  }
 
-  // 9. Display the final score at the end
-  alert("Quiz Over! Your final score is " + score + " out of " + quizQuestions.length);
+    // Calculate percentage
+    let percentage = (score / quizQuestions.length) * 100;
+
+    // Display final result
+    let message = "";
+
+    if (attempted === 0) {
+        message = "You didn't attempt any questions!";
+    } else if (score === quizQuestions.length) {
+        message = "Perfect score! Excellent work!";
+    } else if (percentage >= 60) {
+        message = "Good job! Keep it up!";
+    } else {
+        message = "Keep practicing. You can do better!";
+    }
+
+    alert(
+        "QUIZ OVER!\n\n" +
+        "Your Score: " + score + "/" + quizQuestions.length +
+        "\nAttempted: " + attempted +
+        "\nPercentage: " + percentage + "%" +
+        "\n\n" + message
+    );
 }
 
-// 10. Call the function to start the quiz
+// Start the quiz
 runQuiz();
